@@ -197,13 +197,48 @@ export default function VoiceAIDealershipLandingPage() {
         <section id="contact" className="mt-24 bg-white border border-black/10 p-8 rounded-lg">
           <h3 className="text-2xl font-bold">Start Your Free Pilot</h3>
 
-          <form className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" netlify>
-            <input className="p-3 rounded border border-black/20" placeholder="Dealership name" />
-            <input className="p-3 rounded border border-black/20" placeholder="Contact name" />
-            <input className="p-3 rounded border border-black/20" placeholder="Email" />
-            <input className="p-3 rounded border border-black/20" placeholder="Phone number" />
-            <textarea className="p-3 rounded border border-black/20 md:col-span-2" placeholder="Goals"></textarea>
-            <button className="bg-black text-white px-6 py-3 rounded md:col-span-2">Request Pilot</button>
+          <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="bot-field" />
+
+            <input
+              className="p-3 rounded border border-black/20"
+              name="dealership"
+              placeholder="Dealership name"
+              required
+            />
+            <input
+              className="p-3 rounded border border-black/20"
+              name="name"
+              placeholder="Contact name"
+              required
+            />
+            <input
+              className="p-3 rounded border border-black/20"
+              name="email"
+              type="email"
+              placeholder="Email"
+              required
+            />
+            <input
+              className="p-3 rounded border border-black/20"
+              name="phone"
+              placeholder="Phone number"
+            />
+            <textarea
+              className="p-3 rounded border border-black/20 md:col-span-2"
+              name="goals"
+              placeholder="Goals"
+            ></textarea>
+            <button type="submit" className="bg-black text-white px-6 py-3 rounded md:col-span-2">
+              Request Pilot
+            </button>
           </form>
         </section>
 
