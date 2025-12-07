@@ -197,7 +197,7 @@ export default function VoiceAIDealershipLandingPage() {
         <section id="contact" className="mt-24 bg-white border border-black/10 p-8 rounded-lg">
           <h3 className="text-2xl font-bold">Start Your Free Pilot</h3>
 
-          <form className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <form className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" netlify>
             <input className="p-3 rounded border border-black/20" placeholder="Dealership name" />
             <input className="p-3 rounded border border-black/20" placeholder="Contact name" />
             <input className="p-3 rounded border border-black/20" placeholder="Email" />
