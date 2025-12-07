@@ -202,9 +202,11 @@ export default function VoiceAIDealershipLandingPage() {
             method="POST"
             data-netlify="true"
             netlify-honeypot="bot-field"
+            action="/"
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
             <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="subject" value="New Luumiyo Demo Request" />
             <input type="hidden" name="bot-field" />
 
             <input
