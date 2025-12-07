@@ -226,6 +226,7 @@ export default function VoiceAIDealershipLandingPage() {
             data-netlify-honeypot="bot-field"
             onSubmit={handleContactSubmit}
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+            netlify
           >
             <input type="hidden" name="form-name" value="contact" />
             <input type="hidden" name="bot-field" />
@@ -266,7 +267,7 @@ export default function VoiceAIDealershipLandingPage() {
             </button>
                       {/* ✅ Netlify static fallback for detection */}
             <noscript>
-              <form name="contact" method="POST" data-netlify="true">
+              <form name="contact" method="POST" data-netlify="true" netlify>
                 <input type="hidden" name="form-name" value="contact" />
               </form>
             </noscript>
