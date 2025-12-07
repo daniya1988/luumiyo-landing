@@ -217,7 +217,17 @@ export default function VoiceAIDealershipLandingPage() {
         {/* CONTACT */}
         <section id="contact" className="mt-24 bg-white border border-black/10 p-8 rounded-lg">
           <h3 className="text-2xl font-bold">Start Your Free Pilot</h3>
-
+<form name="contact" netlify>
+  <p>
+    <label>Name <input type="text" name="name" /></label>
+  </p>
+  <p>
+    <label>Email <input type="email" name="email" /></label>
+  </p>
+  <p>
+    <button type="submit">Send</button>
+  </p>
+</form>
           <form
             name="contact"
             method="POST"
