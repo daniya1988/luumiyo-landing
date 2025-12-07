@@ -221,13 +221,14 @@ export default function VoiceAIDealershipLandingPage() {
           <form
             name="contact"
             method="POST"
+            action="/"
             data-netlify="true"
-            netlify-honeypot="bot-field"
+            data-netlify-honeypot="bot-field"
             onSubmit={handleContactSubmit}
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
-            netlify
           >
             <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="bot-field" />
             <input type="hidden" name="subject" value="New Luumiyo Demo Request" />
             <input type="hidden" name="bot-field" />
 
@@ -263,6 +264,12 @@ export default function VoiceAIDealershipLandingPage() {
             <button type="submit" className="bg-black text-white px-6 py-3 rounded md:col-span-2">
               Request Pilot
             </button>
+                      {/* ✅ Netlify static fallback for detection */}
+            <noscript>
+              <form name="contact" method="POST" data-netlify="true">
+                <input type="hidden" name="form-name" value="contact" />
+              </form>
+            </noscript>
           </form>
         </section>
 
