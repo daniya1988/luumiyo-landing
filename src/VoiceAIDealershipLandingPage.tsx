@@ -225,6 +225,7 @@ export default function VoiceAIDealershipLandingPage() {
             netlify-honeypot="bot-field"
             onSubmit={handleContactSubmit}
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+            netlify
           >
             <input type="hidden" name="form-name" value="contact" />
             <input type="hidden" name="subject" value="New Luumiyo Demo Request" />
