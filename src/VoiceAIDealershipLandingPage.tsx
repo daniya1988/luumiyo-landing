@@ -7,6 +7,27 @@ import React from "react";
 // ✅ Intelligent multi-step chatbot with lead capture (frontend only)
 
 export default function VoiceAIDealershipLandingPage() {
+  // ✅ Netlify-safe contact form submit (prevents 404 redirect)
+  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(formData as any).toString(),
+      });
+
+      alert("✅ Thanks! Your request was submitted successfully.");
+      form.reset();
+    } catch (err) {
+      console.error("❌ Netlify form error:", err);
+      alert("❌ Submission failed. Please try again or call us directly.");
+    }
+  };
   // ✅ Chatbot State
   const [chatOpen, setChatOpen] = React.useState(false);
   const [chatInput, setChatInput] = React.useState("");
@@ -202,7 +223,7 @@ export default function VoiceAIDealershipLandingPage() {
             method="POST"
             data-netlify="true"
             netlify-honeypot="bot-field"
-            action="/"
+            onSubmit={handleContactSubmit}
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
             <input type="hidden" name="form-name" value="contact" />
