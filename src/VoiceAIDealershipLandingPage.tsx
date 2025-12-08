@@ -268,11 +268,9 @@ Our team will follow up shortly. You can also try the live voice demo at +1 437 
         <section id="contact" className="mt-24 bg-white border border-black/10 p-8 rounded-lg">
           <h3 className="text-2xl font-bold">Start Your Free Pilot</h3>
 
-          {!formSubmitted ? (
           <form
             action="https://formspree.io/f/xeoylezk"
             method="POST"
-            onSubmit={handleFormSubmit}
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
             <input
@@ -310,8 +308,7 @@ Our team will follow up shortly. You can also try the live voice demo at +1 437 
             >
               Request Pilot
             </button>
-          </form>
-        ) : (
+          </form> : (
           <div className="mt-8 border border-black p-8 rounded-lg text-center">
             <h4 className="text-2xl font-bold mb-2">✅ Thank you!</h4>
             <p className="opacity-80">Your request has been received. A Luumiyo specialist will contact you shortly.</p>
