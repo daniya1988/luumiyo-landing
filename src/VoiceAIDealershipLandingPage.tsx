@@ -275,13 +275,6 @@ Our team will follow up shortly. You can also try the live voice demo at +1 437 
             onSubmit={handleFormSubmit}
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
           >
-          >
-          >
-            <input type="hidden" name="form-name" value="contact" />
-            <input type="hidden" name="bot-field" />
-            <input type="hidden" name="subject" value="New Luumiyo Demo Request" />
-            <input type="hidden" name="bot-field" />
-
             <input
               className="p-3 rounded border border-black/20"
               name="dealership"
@@ -311,14 +304,13 @@ Our team will follow up shortly. You can also try the live voice demo at +1 437 
               name="goals"
               placeholder="Goals"
             ></textarea>
-            <button type="submit" className="bg-black text-white px-6 py-3 rounded md:col-span-2">
+            <button
+              type="submit"
+              className="bg-black text-white px-6 py-3 rounded md:col-span-2"
+            >
               Request Pilot
             </button>
-                      {/* ✅ Netlify static fallback for detection */}
-            <noscript>
-              <form name="contact" method="POST" data-netlify="true">
-                <input type="hidden" name="form-name" value="contact" />
-                        </form>
+          </form>
         ) : (
           <div className="mt-8 border border-black p-8 rounded-lg text-center">
             <h4 className="text-2xl font-bold mb-2">✅ Thank you!</h4>
