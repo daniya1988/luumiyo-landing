@@ -1,11 +1,12 @@
 import React from "react";
 
-// ✅ GUARANTEED BUILD-SAFE VERSION FOR NETLIFY + VITE
-// - Black & white theme
-// - Features + Pricing restored
-// - Contact form via Formspree
-// - Floating chatbot also sends to Formspree
-// - NO conditional JSX around the form (prevents build errors)
+// ✅ RESTORED + STABLE FULL VERSION FOR NETLIFY
+// ✅ Black & White Theme
+// ✅ Hero + Live Call Visual (Right)
+// ✅ Features + Pricing RESTORED
+// ✅ Contact Form wired to Formspree
+// ✅ Floating Chatbot wired to Formspree
+// ✅ NO conditional form JSX (prevents Vite/Netlify crashes)
 
 const FORMSPREE_URL = "https://formspree.io/f/xeoylezk";
 
@@ -18,17 +19,16 @@ export default function VoiceAIDealershipLandingPage() {
 
   const [lead, setLead] = React.useState({ name: "", email: "", phone: "", intent: "" });
 
-  // ✅ Send chatbot lead to Formspree
-  const sendChatLeadToFormspree = async (finalLead) => {
+  // ✅ Chatbot → Formspree
+  const sendChatLeadToFormspree = async (finalLead: any) => {
     try {
       await fetch(FORMSPREE_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(finalLead)
+        body: JSON.stringify({ ...finalLead, source: "Chatbot" })
       });
-      console.log("✅ Chat lead sent to Formspree", finalLead);
     } catch (err) {
-      console.error("❌ Chat Formspree error", err);
+      console.error("Chat Formspree error", err);
     }
   };
 
@@ -36,25 +36,23 @@ export default function VoiceAIDealershipLandingPage() {
     if (!chatInput.trim()) return;
 
     const userText = chatInput.trim();
-    const lower = userText.toLowerCase();
     const userMsg = { role: "user", text: userText };
-
-    let reply = "Thanks! Can I get your name, email, phone, and what you’re interested in?";
-
-    const updatedLead = { ...lead };
+    const updatedLead: any = { ...lead };
 
     if (!updatedLead.name) updatedLead.name = userText;
     else if (!updatedLead.email && userText.includes("@")) updatedLead.email = userText;
     else if (!updatedLead.phone && userText.replace(/\D/g, "").length >= 10) updatedLead.phone = userText;
     else if (!updatedLead.intent) updatedLead.intent = userText;
 
+    let reply = "Thanks! Can I get your name, email, phone, and what you’re interested in?";
+
     if (updatedLead.name && updatedLead.email && updatedLead.phone && updatedLead.intent) {
-      reply = "✅ Thanks! A Luumiyo specialist will contact you shortly. You can also call +1 437 559 1359 now.";
+      reply = "✅ Thanks! A Luumiyo specialist will contact you shortly. Or call +1 437 559 1359 now.";
       sendChatLeadToFormspree(updatedLead);
     }
 
     setLead(updatedLead);
-    setChatMessages(prev => [...prev, userMsg, { role: "agent", text: reply }]);
+    setChatMessages((prev) => [...prev, userMsg, { role: "agent", text: reply }]);
     setChatInput("");
   };
 
@@ -75,18 +73,37 @@ export default function VoiceAIDealershipLandingPage() {
       <main className="max-w-7xl mx-auto px-6 py-16">
         {/* HERO */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          {/* LEFT */}
           <div>
             <h2 className="text-4xl font-bold">Turn Every Missed Call Into a Sold Appointment</h2>
             <p className="mt-4 opacity-80">24/7 Voice AI for bookings, service, and lead capture.</p>
-            <div className="mt-6">
-              <a href="tel:+14374765610" className="bg-black text-white px-6 py-3 rounded">Try Live Voice Demo</a>
+
+            <div className="mt-6 flex gap-4">
+              <a href="tel:+14374765610" className="bg-black text-white px-6 py-3 rounded">▶ Try Live Voice Demo</a>
+              <a href="#contact" className="border border-black px-6 py-3 rounded">Book Demo</a>
             </div>
+          </div>
+
+          {/* RIGHT: LIVE CALL MOCKUP */}
+          <div className="border border-black/10 rounded-2xl p-6 text-center">
+            <p className="text-sm opacity-70">Incoming Call…</p>
+            <div className="mt-4 border p-4 text-xs">
+              “Thanks for calling Midtown Auto. Are you calling about sales or service today?”
+            </div>
+            <div className="mt-4 bg-black text-white text-xs py-2">Live Call</div>
           </div>
         </section>
 
         {/* FEATURES */}
-        <section className="mt-20 grid md:grid-cols-3 gap-6">
-          {["24/7 Call Answering","Service & Sales Booking","Live Agent Transfers","CRM Integrations","Realistic Voices","Multilingual Support"].map((f) => (
+        <section id="features" className="mt-20 grid md:grid-cols-3 gap-6">
+          {[
+            "24/7 Call Answering",
+            "Service & Sales Booking",
+            "Live Agent Transfers",
+            "CRM Integrations",
+            "Realistic Voices",
+            "Multilingual Support"
+          ].map((f) => (
             <div key={f} className="border border-black/10 p-6 rounded">
               <h3 className="font-semibold">{f}</h3>
             </div>
@@ -94,14 +111,23 @@ export default function VoiceAIDealershipLandingPage() {
         </section>
 
         {/* PRICING */}
-        <section className="mt-20 grid md:grid-cols-3 gap-6">
-          <div className="border p-6"><h4>Starter</h4><p>$149/mo</p></div>
-          <div className="border-2 p-6 font-bold"><h4>Pro</h4><p>$349/mo</p></div>
-          <div className="border p-6"><h4>Enterprise</h4><p>Custom</p></div>
+        <section id="pricing" className="mt-20 grid md:grid-cols-3 gap-6">
+          <div className="border p-6">
+            <h4 className="font-semibold">Starter</h4>
+            <p>$149/mo</p>
+          </div>
+          <div className="border-2 p-6 font-bold">
+            <h4>Pro</h4>
+            <p>$349/mo</p>
+          </div>
+          <div className="border p-6">
+            <h4>Enterprise</h4>
+            <p>Custom</p>
+          </div>
         </section>
 
-        {/* CONTACT FORM (FORMSPREE) */}
-        <section className="mt-20 border p-8 rounded">
+        {/* CONTACT FORM */}
+        <section id="contact" className="mt-20 border p-8 rounded">
           <h3 className="text-2xl font-bold mb-6">Start Your Free Pilot</h3>
           <form action={FORMSPREE_URL} method="POST" className="grid md:grid-cols-2 gap-4">
             <input name="dealership" placeholder="Dealership Name" className="border p-3" required />
