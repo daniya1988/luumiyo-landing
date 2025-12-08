@@ -7,6 +7,48 @@ import React from "react";
 // ✅ Intelligent multi-step chatbot with lead capture (frontend only)
 
 export default function VoiceAIDealershipLandingPage() {
+  const [formSubmitted, setFormSubmitted] = React.useState(false);
+
+  // ✅ Handle Formspree submission with in-page success state
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      await fetch("https://formspree.io/f/xeoylezk", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: formData,
+      });
+
+      setFormSubmitted(true);
+      form.reset();
+    } catch (err) {
+      alert("Submission failed. Please try again or call us directly.");
+      console.error("Formspree error:", err);
+    }
+  };
+  // ✅ Send chatbot lead to Formspree
+  const sendChatLeadToFormspree = async (lead) => {
+    try {
+      await fetch("https://formspree.io/f/xeoylezk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "Chatbot",
+          name: lead.name,
+          email: lead.email,
+          phone: lead.phone,
+          intent: lead.intent,
+        })
+      });
+
+      console.log("✅ Chat lead sent to Formspree");
+    } catch (err) {
+      console.error("❌ Formspree chat error:", err);
+    }
+  };
   // ✅ Netlify-safe contact form submit (prevents 404 redirect)
   const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -82,8 +124,16 @@ export default function VoiceAIDealershipLandingPage() {
       const finalLead = { ...lead, intent };
       setLead(finalLead);
 
-      reply = `✅ Thanks! Here’s what I captured:\n\nName: ${finalLead.name}\nEmail: ${finalLead.email}\nPhone: ${finalLead.phone}\nInterest: ${finalLead.intent}\n\nOur team will follow up shortly. You can also try the live voice demo at +1 437 476 5610.`;
-      console.log("✅ Lead captured:", finalLead);
+      reply = `✅ Thanks! Here’s what I captured:
+
+Name: ${finalLead.name}
+Email: ${finalLead.email}
+Phone: ${finalLead.phone}
+Interest: ${finalLead.intent}
+
+Our team will follow up shortly. You can also try the live voice demo at +1 437 476 5610.`;
+
+      sendChatLeadToFormspree(finalLead);
       setLeadStep(4);
     }
     else {
@@ -218,15 +268,14 @@ export default function VoiceAIDealershipLandingPage() {
         <section id="contact" className="mt-24 bg-white border border-black/10 p-8 rounded-lg">
           <h3 className="text-2xl font-bold">Start Your Free Pilot</h3>
 
+          {!formSubmitted ? (
           <form
-            name="contact"
+            action="https://formspree.io/f/xeoylezk"
             method="POST"
-            action="/"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
-            onSubmit={handleContactSubmit}
+            onSubmit={handleFormSubmit}
             className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
-            netlify
+          >
+          >
           >
             <input type="hidden" name="form-name" value="contact" />
             <input type="hidden" name="bot-field" />
@@ -267,9 +316,17 @@ export default function VoiceAIDealershipLandingPage() {
             </button>
                       {/* ✅ Netlify static fallback for detection */}
             <noscript>
-              <form name="contact" method="POST" data-netlify="true" netlify>
+              <form name="contact" method="POST" data-netlify="true">
                 <input type="hidden" name="form-name" value="contact" />
-              </form>
+                        </form>
+        ) : (
+          <div className="mt-8 border border-black p-8 rounded-lg text-center">
+            <h4 className="text-2xl font-bold mb-2">✅ Thank you!</h4>
+            <p className="opacity-80">Your request has been received. A Luumiyo specialist will contact you shortly.</p>
+            <p className="mt-4 font-semibold">Or call us directly:</p>
+            <a href="tel:+14375591359" className="inline-block mt-2 bg-black text-white px-6 py-3 rounded">+1 437 559 1359</a>
+          </div>
+        )
             </noscript>
           </form>
         </section>
