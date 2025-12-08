@@ -1,27 +1,29 @@
 import React from "react";
 
 // Luumiyo Voice AI – Dealership Landing Page (PURE BLACK & WHITE)
-// ✅ Stable version
-// ✅ Live call visual on the right (phone mockup)
-// ✅ Direct phone demo CTA
-// ✅ Intelligent multi-step chatbot with lead capture
-// ✅ BOTH Chatbot + Contact Form send to Formspree (email delivery)
+//  Stable version
+//  Live call visual on the right (phone mockup)
+//  Direct phone demo CTA
+//  Intelligent multi-step chatbot with lead capture
+//  BOTH Chatbot + Contact Form send to Formspree (email delivery)
 
 const FORMSPREE_URL = "https://formspree.io/f/xeoylezk";
 
 export default function VoiceAIDealershipLandingPage() {
-  // ✅ Chatbot State
+  //  Chatbot State
   const [chatOpen, setChatOpen] = React.useState(false);
   const [chatInput, setChatInput] = React.useState("");
   const [chatMessages, setChatMessages] = React.useState([
     { role: "agent", text: "Hi! I’m Luumiyo Support. Want a demo, pricing, or integrations?" }
   ]);
 
-  // ✅ Lead Capture State
+  //  Lead Capture State
   const [leadStep, setLeadStep] = React.useState(0); // 0=name,1=email,2=phone,3=intent,4=done
   const [lead, setLead] = React.useState({ name: "", email: "", phone: "", intent: "" });
 
-  // ✅ SEND CHATBOT LEAD TO FORMSPREE
+  
+
+  //  SEND CHATBOT LEAD TO FORMSPREE
   const sendChatLeadToFormspree = async (finalLead) => {
     try {
       await fetch(FORMSPREE_URL, {
@@ -29,13 +31,13 @@ export default function VoiceAIDealershipLandingPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...finalLead, source: "Chatbot" })
       });
-      console.log("✅ Chatbot lead sent to email");
+      console.log(" Chatbot lead sent to email");
     } catch (err) {
       console.error("❌ Chatbot Formspree error:", err);
     }
   };
 
-  // ✅ Intelligent Chat Handler
+  //  Intelligent Chat Handler
   const sendChatMessage = () => {
     if (!chatInput.trim()) return;
 
@@ -78,7 +80,7 @@ export default function VoiceAIDealershipLandingPage() {
       const finalLead = { ...lead, intent };
       setLead(finalLead);
 
-      reply = `✅ Thanks! Here’s what I captured:\n\nName: ${finalLead.name}\nEmail: ${finalLead.email}\nPhone: ${finalLead.phone}\nInterest: ${finalLead.intent}\n\nOur team will follow up shortly. You can also call +1 437 559 1359.`;
+      reply = ` Thanks! Here’s what I captured:\n\nName: ${finalLead.name}\nEmail: ${finalLead.email}\nPhone: ${finalLead.phone}\nInterest: ${finalLead.intent}\n\nOur team will follow up shortly. You can also call +1 437 559 1359.`;
 
       sendChatLeadToFormspree(finalLead);
       setLeadStep(4);
@@ -115,18 +117,30 @@ export default function VoiceAIDealershipLandingPage() {
         </nav>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-16">
+      <main className="max-w-7xl mx-auto px-6 py-10">
         {/* HERO */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div>
             <h2 className="text-4xl font-extrabold leading-tight">Turn Every Missed Call Into a Sold Appointment</h2>
-            <p className="mt-4 text-lg opacity-80">24/7 Voice AI that answers, books, and converts calls into revenue.</p>
-            <div className="mt-8 flex gap-3">
-              <a href="tel:+14374765610" className="bg-black text-white px-6 py-3 rounded">▶ Try Live Voice Demo — Call +1 437 476 5610</a>
+            <p className="mt-2 text-lg opacity-80">24/7 Voice AI that answers, books, and converts calls into revenue.</p>
+            <div className="mt-4 flex gap-3">
+              <a href="tel:+14374765610" className="bg-black text-white px-6 py-3 rounded">Try Live Voice Demo — Call +1 437 476 5610</a>
               <a href="#contact" className="border border-black px-6 py-3 rounded">Book Demo</a>
             </div>
+
+            {/* MONTHLY ROI EXAMPLE (CRISP) */}
+            <div className="mt-6 border border-black/10 p-5 rounded-lg text-sm">
+              <h4 className="font-semibold mb-2">Example Monthly ROI</h4>
+              <ul className="space-y-1 opacity-90">
+                <li>600 calls / month</li>
+                <li>150 recovered (25% missed)</li>
+                <li>23 new bookings (15% conversion)</li>
+                <li>$1,500 avg gross per deal</li>
+              </ul>
+              <p className="mt-3 font-semibold">Added Gross Profit: ~$34,500 / month</p>
+              <p className="mt-1 opacity-70">Luumiyo cost: $149–$349 / month</p>
+            </div>
           </div>
-        
 
           {/* RIGHT: LIVE CALL VISUAL */}
           <div className="relative">
@@ -144,6 +158,30 @@ export default function VoiceAIDealershipLandingPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SOCIAL PROOF */}
+        <section className="mt-10 border-t border-b border-black/10 py-8">
+          <div className="text-center mb-6">
+            <p className="text-sm uppercase tracking-wide opacity-70">Trusted by dealers across North America</p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 items-center mb-8">
+            {["Auto Group One", "Midtown Motors", "Premier Auto", "Northstar Cars"].map((brand) => (
+              <div key={brand} className="border border-black/10 py-3 px-4 text-center text-sm font-semibold">
+                {brand}
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="border border-black/10 p-6 rounded-lg">
+              <p className="text-sm opacity-80">“We were missing 30% of our calls. With Luumiyo, we miss zero. Service bookings jumped immediately.”</p>
+              <p className="mt-3 text-sm font-semibold">— GM, Ontario Dealership</p>
+            </div>
+            <div className="border border-black/10 p-6 rounded-lg">
+              <p className="text-sm opacity-80">“The AI sounds incredibly human. Customers think it’s our receptionist.”</p>
+              <p className="mt-3 text-sm font-semibold">— Sales Director, Midwest Auto Group</p>
             </div>
           </div>
         </section>
@@ -166,32 +204,60 @@ export default function VoiceAIDealershipLandingPage() {
         </section>
 
         {/* PRICING */}
+        {/* PRICING */}
         <section id="pricing" className="mt-24">
-          <h3 className="text-2xl font-bold">Simple Pricing</h3>
+          <h3 className="text-2xl font-bold">Simple, Transparent Pricing</h3>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white border border-black/10 p-6 rounded-lg">
+            <div className="bg-white border border-black/10 p-6 rounded-lg flex flex-col">
               <h4 className="font-semibold">Starter</h4>
               <div className="text-3xl font-bold mt-2">$149/mo</div>
-              <p className="text-sm mt-2 opacity-70">250 minutes</p>
-              <a href="#contact" className="mt-4 inline-block bg-black text-white px-4 py-2 rounded">Start Pilot</a>
+              <ul className="text-sm mt-4 space-y-2 opacity-80">
+                <li>250 voice minutes</li>
+                <li>1 AI phone agent</li>
+                <li>Sales and service call handling</li>
+                <li>Appointment booking</li>
+                <li>Call analytics and reporting</li>
+                <li>Email lead capture</li>
+              </ul>
+              <a href="#contact" className="mt-6 inline-block bg-black text-white px-4 py-2 rounded text-center">Start Pilot</a>
             </div>
 
-            <div className="bg-white border-2 border-black p-6 rounded-lg">
+            <div className="bg-white border-2 border-black p-6 rounded-lg flex flex-col">
               <h4 className="font-semibold">Pro</h4>
               <div className="text-3xl font-bold mt-2">$349/mo</div>
-              <p className="text-sm mt-2 opacity-70">750 minutes + CRM</p>
-              <a href="#contact" className="mt-4 inline-block bg-black text-white px-4 py-2 rounded">Start Trial</a>
+              <ul className="text-sm mt-4 space-y-2 opacity-80">
+                <li>750 voice minutes</li>
+                <li>2–3 concurrent AI agents</li>
+                <li>Full sales and service automation</li>
+                <li>CRM integration</li>
+                <li>Live agent warm transfers</li>
+                <li>Call analytics and conversion tracking</li>
+              </ul>
+              <a href="#contact" className="mt-6 inline-block bg-black text-white px-4 py-2 rounded text-center">Start Trial</a>
             </div>
 
-            <div className="bg-white border border-black/10 p-6 rounded-lg">
+            <div className="bg-white border border-black/10 p-6 rounded-lg flex flex-col">
               <h4 className="font-semibold">Enterprise</h4>
               <div className="text-3xl font-bold mt-2">Custom</div>
-              <p className="text-sm mt-2 opacity-70">Unlimited</p>
-              <a href="#contact" className="mt-4 inline-block bg-black text-white px-4 py-2 rounded">Contact Sales</a>
+              <ul className="text-sm mt-4 space-y-2 opacity-80">
+                <li>Unlimited voice minutes</li>
+                <li>Dedicated AI agents</li>
+                <li>Advanced multi-location routing</li>
+                <li>Custom CRM and inventory integrations</li>
+                <li>Priority onboarding and support</li>
+                <li>Advanced call analytics and dashboards</li>
+              </ul>
+              <a href="#contact" className="mt-6 inline-block bg-black text-white px-4 py-2 rounded text-center">Contact Sales</a>
             </div>
           </div>
+
+          <p className="mt-8 text-sm opacity-70 max-w-3xl">
+            All plans include real-time call tracking, booking reports, and performance analytics.
+          </p>
         </section>
+
+        
 
         {/* CONTACT FORM → FORMSPREE */}
         <section id="contact" className="mt-24 bg-white border border-black/10 p-8 rounded-lg">
@@ -209,7 +275,7 @@ export default function VoiceAIDealershipLandingPage() {
         <footer className="mt-24 py-8 text-sm opacity-70">© {new Date().getFullYear()} Luumiyo • Privacy • Terms</footer>
       </main>
 
-      {/* ✅ CHATBOT */}
+      {/*  CHATBOT */}
       <div className="fixed bottom-5 right-5 z-50">
         {chatOpen && (
           <div className="mb-3 w-80 bg-white border rounded-xl shadow-lg flex flex-col overflow-hidden">
