@@ -4,32 +4,12 @@ import React from "react";
 // ✅ Stable version
 // ✅ Live call visual on the right (phone mockup)
 // ✅ Direct phone demo CTA
-// ✅ Intelligent multi-step chatbot with lead capture (frontend only)
-// ✅ Netlify-safe contact form (NO nested forms, no invalid attributes)
+// ✅ Intelligent multi-step chatbot with lead capture
+// ✅ BOTH Chatbot + Contact Form send to Formspree (email delivery)
+
+const FORMSPREE_URL = "https://formspree.io/f/xeoylezk";
 
 export default function VoiceAIDealershipLandingPage() {
-  // ✅ Netlify-safe contact form submit (prevents 404 redirect)
-  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    try {
-      await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as any).toString(),
-      });
-
-      alert("✅ Thanks! Your request was submitted successfully.");
-      form.reset();
-    } catch (err) {
-      console.error("❌ Netlify form error:", err);
-      alert("❌ Submission failed. Please try again or call us directly.");
-    }
-  };
-
   // ✅ Chatbot State
   const [chatOpen, setChatOpen] = React.useState(false);
   const [chatInput, setChatInput] = React.useState("");
@@ -41,7 +21,21 @@ export default function VoiceAIDealershipLandingPage() {
   const [leadStep, setLeadStep] = React.useState(0); // 0=name,1=email,2=phone,3=intent,4=done
   const [lead, setLead] = React.useState({ name: "", email: "", phone: "", intent: "" });
 
-  // ✅ Intelligent Chat Handler (No API yet — safe & error-free)
+  // ✅ SEND CHATBOT LEAD TO FORMSPREE
+  const sendChatLeadToFormspree = async (finalLead) => {
+    try {
+      await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...finalLead, source: "Chatbot" })
+      });
+      console.log("✅ Chatbot lead sent to email");
+    } catch (err) {
+      console.error("❌ Chatbot Formspree error:", err);
+    }
+  };
+
+  // ✅ Intelligent Chat Handler
   const sendChatMessage = () => {
     if (!chatInput.trim()) return;
 
@@ -84,13 +78,14 @@ export default function VoiceAIDealershipLandingPage() {
       const finalLead = { ...lead, intent };
       setLead(finalLead);
 
-      reply = `✅ Thanks! Here’s what I captured:\n\nName: ${finalLead.name}\nEmail: ${finalLead.email}\nPhone: ${finalLead.phone}\nInterest: ${finalLead.intent}\n\nOur team will follow up shortly. You can also try the live voice demo at +1 437 476 5610.`;
-      console.log("✅ Lead captured:", finalLead);
+      reply = `✅ Thanks! Here’s what I captured:\n\nName: ${finalLead.name}\nEmail: ${finalLead.email}\nPhone: ${finalLead.phone}\nInterest: ${finalLead.intent}\n\nOur team will follow up shortly. You can also call +1 437 559 1359.`;
+
+      sendChatLeadToFormspree(finalLead);
       setLeadStep(4);
     }
     else {
       if (lower.includes("pricing")) reply = "Plans start at $149/month. Want me to schedule a demo?";
-      else if (lower.includes("call") || lower.includes("voice")) reply = "You can call our live AI now at +1 437 476 5610.";
+      else if (lower.includes("call") || lower.includes("voice")) reply = "You can call our live AI now at +1 437 559 1359.";
       else if (lower.includes("crm") || lower.includes("integration")) reply = "We integrate with DealerSocket, HubSpot, VinSolutions and more.";
       else reply = "Thanks! A Luumiyo specialist will reach out shortly.";
     }
@@ -114,44 +109,26 @@ export default function VoiceAIDealershipLandingPage() {
           <a className="hover:underline" href="#features">Features</a>
           <a className="hover:underline" href="#pricing">Pricing</a>
           <a className="hover:underline" href="#contact">Get a demo</a>
-          <a
-            href="tel:+14375591359"
-            className="bg-black text-white px-4 py-2 rounded font-semibold"
-          >
+          <a href="tel:+14375591359" className="bg-black text-white px-4 py-2 rounded font-semibold">
             Call Now: +1 437 559 1359
           </a>
         </nav>
       </header>
 
       <main className="max-w-7xl mx-auto px-6 py-16">
-        {/* HERO WITH LIVE CALL VISUAL */}
+        {/* HERO */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-4xl font-extrabold leading-tight">Turn Every Missed Call Into a Sold Appointment</h2>
-            <p className="mt-4 text-lg opacity-80">
-              Your 24/7 Voice AI agent that answers calls, books appointments, handles service inquiries, and nurtures leads.
-            </p>
-
-            <ul className="mt-6 space-y-3 text-sm opacity-90">
-              <li>✓ Never miss another lead</li>
-              <li>✓ Automated test drives & service bookings</li>
-              <li>✓ Costs 90% less than a receptionist</li>
-            </ul>
-
+            <p className="mt-4 text-lg opacity-80">24/7 Voice AI that answers, books, and converts calls into revenue.</p>
             <div className="mt-8 flex gap-3">
-              <a
-                href="tel:+14374765610"
-                className="bg-black text-white px-6 py-3 rounded inline-flex items-center justify-center font-semibold"
-              >
-                ▶ Try Live Voice Demo — Call +1 437 476 5610
-              </a>
-
-              <a href="#contact" className="border border-black px-6 py-3 rounded">
-                Book Demo
-              </a>
+              <a href="tel:+14374765610" className="bg-black text-white px-6 py-3 rounded">▶ Try Live Voice Demo — Call +1 437 476 5610</a>
+              <a href="#contact" className="border border-black px-6 py-3 rounded">Book Demo</a>
             </div>
           </div>
+        
 
+          {/* RIGHT: LIVE CALL VISUAL */}
           <div className="relative">
             <div className="bg-white border border-black/10 shadow-lg rounded-2xl p-6 max-w-md mx-auto">
               <div className="w-full h-96 bg-white border border-black/10 rounded-lg flex items-center justify-center">
@@ -216,107 +193,45 @@ export default function VoiceAIDealershipLandingPage() {
           </div>
         </section>
 
-        {/* CONTACT */}
+        {/* CONTACT FORM → FORMSPREE */}
         <section id="contact" className="mt-24 bg-white border border-black/10 p-8 rounded-lg">
           <h3 className="text-2xl font-bold">Start Your Free Pilot</h3>
-
-          <form
-            name="contact"
-            method="POST"
-            action="/"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
-            onSubmit={handleContactSubmit}
-            className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
-          >
-            <input type="hidden" name="form-name" value="contact" />
-            <input type="hidden" name="bot-field" />
-            <input type="hidden" name="subject" value="New Luumiyo Demo Request" />
-
-            <input
-              className="p-3 rounded border border-black/20"
-              name="dealership"
-              placeholder="Dealership name"
-              required
-            />
-            <input
-              className="p-3 rounded border border-black/20"
-              name="name"
-              placeholder="Contact name"
-              required
-            />
-            <input
-              className="p-3 rounded border border-black/20"
-              name="email"
-              type="email"
-              placeholder="Email"
-              required
-            />
-            <input
-              className="p-3 rounded border border-black/20"
-              name="phone"
-              placeholder="Phone number"
-            />
-            <textarea
-              className="p-3 rounded border border-black/20 md:col-span-2"
-              name="goals"
-              placeholder="Goals"
-            ></textarea>
-            <button type="submit" className="bg-black text-white px-6 py-3 rounded md:col-span-2">
-              Request Pilot
-            </button>
+          <form action={FORMSPREE_URL} method="POST" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input name="dealership" className="p-3 border" placeholder="Dealership Name" required />
+            <input name="name" className="p-3 border" placeholder="Your Name" required />
+            <input name="email" type="email" className="p-3 border" placeholder="Email" required />
+            <input name="phone" className="p-3 border" placeholder="Phone" />
+            <textarea name="goals" className="p-3 border md:col-span-2" placeholder="Your Goals"></textarea>
+            <button type="submit" className="bg-black text-white px-6 py-3 md:col-span-2">Submit</button>
           </form>
         </section>
 
-        <footer className="mt-24 py-8 text-sm opacity-70">
-          © {new Date().getFullYear()} Luumiyo • Privacy • Terms
-        </footer>
+        <footer className="mt-24 py-8 text-sm opacity-70">© {new Date().getFullYear()} Luumiyo • Privacy • Terms</footer>
       </main>
 
-      {/* ✅ INTELLIGENT CHATBOT */}
+      {/* ✅ CHATBOT */}
       <div className="fixed bottom-5 right-5 z-50">
         {chatOpen && (
-          <div className="mb-3 w-80 bg-white border border-black/20 rounded-xl shadow-lg flex flex-col overflow-hidden">
-            <div className="bg-black text-white p-3 text-sm font-semibold flex items-center justify-between">
+          <div className="mb-3 w-80 bg-white border rounded-xl shadow-lg flex flex-col overflow-hidden">
+            <div className="bg-black text-white p-3 text-sm font-semibold flex justify-between">
               <span>Luumiyo Support</span>
-              <button onClick={() => setChatOpen(false)} className="text-xs">✕</button>
+              <button onClick={() => setChatOpen(false)}>✕</button>
             </div>
-
             <div className="flex-1 p-3 space-y-2 text-sm overflow-y-auto max-h-72">
               {chatMessages.map((m, i) => (
                 <div key={i} className={m.role === "user" ? "text-right" : "text-left"}>
-                  <span className={m.role === "user" ? "inline-block bg-black text-white px-3 py-1 rounded" : "inline-block border border-black/20 px-3 py-1 rounded"}>
-                    {m.text}
-                  </span>
+                  <span className="inline-block border px-3 py-1">{m.text}</span>
                 </div>
               ))}
             </div>
-
-            <div className="flex border-t border-black/20">
-              <input
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && sendChatMessage()}
-                className="flex-1 p-2 text-sm outline-none"
-                placeholder="Type here…"
-              />
-              <button onClick={sendChatMessage} className="bg-black text-white px-4 text-sm">Send</button>
+            <div className="flex border-t">
+              <input value={chatInput} onChange={(e) => setChatInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && sendChatMessage()} className="flex-1 p-2" />
+              <button onClick={sendChatMessage} className="bg-black text-white px-4">Send</button>
             </div>
           </div>
         )}
-
-        <button
-          onClick={() => setChatOpen(o => !o)}
-          className="bg-black text-white px-5 py-3 rounded-full shadow-lg font-semibold"
-        >
-          {chatOpen ? "Close Chat" : "Chat"}
-        </button>
+        <button onClick={() => setChatOpen(o => !o)} className="bg-black text-white px-5 py-3 rounded-full">Chat</button>
       </div>
     </div>
   );
-}
-
-// ✅ Dev-time sanity check
-if (typeof process !== "undefined" && process.env?.NODE_ENV !== "production") {
-  console.assert(typeof VoiceAIDealershipLandingPage === "function", "Component must be a function");
 }
