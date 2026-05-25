@@ -653,7 +653,7 @@ export default function FinancialAdvisorLandingPage() {
           <div className="fu2">
             <div className="profile-card">
               <div className="profile-top">
-                <div className="avatar"><PersonIcon size={32} /></div>
+                <div className="avatar"><img src="/daniyal-profile.jpg" alt="Daniyal S." style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /></div>
                 <div>
                   <div className="profile-name">Daniyal S.</div>
                   <div className="profile-title">AI Implementation Consultant<br />Toronto, Canada</div>
@@ -843,7 +843,7 @@ export default function FinancialAdvisorLandingPage() {
               className="li-card"
               style={{ textDecoration: "none", display: "flex" }}
             >
-              <div className="li-card-avatar"><PersonIcon size={26} /></div>
+              <div className="li-card-avatar"><img src="/daniyal-profile.jpg" alt="Daniyal S." style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /></div>
               <div>
                 <div className="li-card-name">Daniyal S.</div>
                 <div className="li-card-role">AI Implementation Consultant · Toronto, Canada</div>
